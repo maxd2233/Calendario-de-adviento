@@ -12,6 +12,7 @@ function publishPlugin() {
 }
 
 export default defineConfig({
+  base: '/Calendario-de-adviento/',
   plugins: [publishPlugin(), react()],
   build: {
     sourcemap: false,

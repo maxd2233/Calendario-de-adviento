@@ -14,7 +14,7 @@ function ScrollTop() {
 export function App() {
   const hasPublishedDays = publishedRegistry.days.length > 0;
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
       <ScrollTop />
       <a className="skip-link" href="#main-content">Saltar al contenido</a>
       <div className="app-shell" id="main-content">

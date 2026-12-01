@@ -2,7 +2,7 @@
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { getBAUnlockStatus, getBAYearMonthDay, isDayUnlockedInBA } from '../../src/domain/publication.ts';
+import { getBAUnlockStatus, getBAYearMonthDay, getMsUntilDayUnlock, isDayUnlockedInBA } from '../../src/domain/publication.ts';
 
 function run(cmd: string, env: Record<string, string>) {
   execSync(cmd, { stdio: 'inherit', env: { ...process.env, ...env } });
@@ -18,6 +18,10 @@ assert.equal(getBAUnlockStatus(24, mkDate('2026-12-23T03:00:00Z')), 'before');
 assert.equal(getBAUnlockStatus(24, mkDate('2026-12-24T03:00:00Z')), 'available');
 assert.equal(getBAUnlockStatus(1, mkDate('2026-11-30T12:00:00Z')), 'before');
 assert.equal(getBAUnlockStatus(1, mkDate('2027-01-01T12:00:00Z')), 'after-window');
+assert.equal(getMsUntilDayUnlock(1, mkDate('2026-12-01T02:59:59Z')), 1000);
+assert.equal(getMsUntilDayUnlock(1, mkDate('2026-12-01T03:00:00Z')), 0);
+assert.equal(getMsUntilDayUnlock(24, mkDate('2026-12-01T03:00:00Z')), 23 * 24 * 60 * 60 * 1000);
+
 
 const root = process.cwd();
 const day2 = path.join(root, 'content', 'days', '02');

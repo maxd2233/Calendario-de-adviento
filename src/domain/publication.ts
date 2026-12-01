@@ -2,6 +2,8 @@
 export const EVENT_YEAR = 2026;
 export const EVENT_MONTH = 12;
 export const MAX_DAY = 24;
+export const BA_UTC_OFFSET_HOURS = 3;
+
 
 export function getBAYearMonthDay(now = new Date()): { year: number; month: number; day: number } {
   const parts = new Intl.DateTimeFormat('en-CA', {
@@ -18,6 +20,15 @@ export function getTodayBA(now = new Date()): string {
   const { year, month, day } = getBAYearMonthDay(now);
   return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
 }
+
+export function getDayUnlockInstant(day: number): Date {
+  return new Date(Date.UTC(EVENT_YEAR, EVENT_MONTH - 1, day, BA_UTC_OFFSET_HOURS));
+}
+
+export function getMsUntilDayUnlock(day: number, now = new Date()): number {
+  return Math.max(0, getDayUnlockInstant(day).getTime() - now.getTime());
+}
+
 
 /** Date gate only. A published day still must pass this gate to be available. */
 export function isDayUnlockedInBA(day: number, now = new Date()): boolean {

@@ -12,7 +12,7 @@ function publishPlugin() {
 }
 
 export default defineConfig({
-  base: '/Calendario-de-adviento/',
+  base: process.env.VITE_BASE_PATH || '/',
   plugins: [publishPlugin(), react()],
   build: {
     sourcemap: false,

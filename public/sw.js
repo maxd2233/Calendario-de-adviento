@@ -1,4 +1,4 @@
-const CACHE = 'hasta-el-24-v1';
+const CACHE = 'hasta-el-24-v2';
 const BASE = new URL('./', self.location.href).pathname;
 const SHELL = [
   BASE,

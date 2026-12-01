@@ -1,0 +1,10 @@
+﻿# Generated - published content only
+/src/.generated/
+
+# Dependencies/build
+node_modules/
+dist/
+*.tsbuildinfo
+.env
+.env.*
+.DS_Store

@@ -6,7 +6,6 @@
   background: linear-gradient(180deg, #fff6d6, #f4c75b); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .calendar-sub { margin: 0 auto; max-width: 20rem; color: var(--text-secondary); }
 .calendar-progress { display: inline-block; margin: 14px 0 0; padding: 7px 16px; border-radius: var(--radius-pill); font-weight: 800; font-size: .82rem; color: var(--gold-soft); background: rgba(255,255,255,.1); border: 1px solid rgba(244,199,91,.35); backdrop-filter: blur(8px); }
-.calendar-countdown { margin: 10px auto 0; min-height: 1.2em; max-width: 22rem; font-weight: 700; font-size: .85rem; color: #fff3b8; }
 
 .gift-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
 .day-card {

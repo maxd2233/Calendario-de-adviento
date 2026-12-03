@@ -211,8 +211,40 @@ function GiftBox() {
   );
 }
 
-function RegaloScreen({ content, reduced }: { content: Extract<DayContent, { kind: 'regalo' }>; reduced: boolean }) {
+type SoundCtl = ReturnType<typeof useOptionalSound>;
+
+function VoucherList({ content, sound }: { content: Extract<DayContent, { kind: 'regalo' }>; sound: SoundCtl }) {
+  const { description, vouchers = [], claimNote, soundLabel } = content.payload;
+  return (
+    <div className="vouchers anim-enter">
+      <p className="music-message">{description}</p>
+      {sound.hasSound ? (
+        <button type="button" className={`chef-pill ${sound.enabled ? 'is-on' : ''}`} onClick={sound.toggle} aria-pressed={sound.enabled}>
+          <span className="chef-pill-icon" aria-hidden="true">{sound.enabled ? '❚❚' : '▶'}</span>
+          <span>{sound.enabled ? 'Sonando' : 'Tocá para escuchar'}<small>{soundLabel ?? 'Música de fondo'}</small></span>
+        </button>
+      ) : null}
+      {vouchers.map((v, i) => (
+        <article className={`ticket ticket-${i % 2}`} key={i} style={{ '--delay': `${0.15 + i * 0.15}s` } as React.CSSProperties}>
+          <div className="ticket-head"><span>✦ Vale por ✦</span><span className="ticket-no">N.º {String(i + 1).padStart(2, '0')}</span></div>
+          <h2 className="ticket-title">{v.title}</h2>
+          {v.text ? <p className="ticket-text">{v.text}</p> : null}
+          {v.images?.length ? (
+            <div className={`ticket-photos n${v.images.length}`}>
+              {v.images.map((im, j) => <div className="ticket-photo" key={j}><SafeImage src={im.src} alt={im.alt ?? ''} /></div>)}
+            </div>
+          ) : null}
+          <div className="ticket-foot"><span className="ticket-stamp">Válido ♥</span><span className="ticket-claim">Canjeable cuando quieras</span></div>
+        </article>
+      ))}
+      {claimNote ? <p className="ticket-note">{claimNote}</p> : null}
+    </div>
+  );
+}
+
+function RegaloScreen({ content, reduced, sound }: { content: Extract<DayContent, { kind: 'regalo' }>; reduced: boolean; sound: SoundCtl }) {
   const [open, setOpen] = useState(reduced);
+  if (content.payload.vouchers?.length) return <VoucherList content={content} sound={sound} />;
   return (
     <div className={`gift-reveal-screen ${open ? 'is-open' : ''}`}>
       {!open ? (
@@ -246,13 +278,13 @@ function CierreScreen({ content }: { content: Extract<DayContent, { kind: 'cierr
   );
 }
 
-function ScreenBody({ content, reduced }: { content: DayContent; reduced: boolean }) {
+function ScreenBody({ content, reduced, sound }: { content: DayContent; reduced: boolean; sound: SoundCtl }) {
   switch (content.kind) {
     case 'carta': return <CartaScreen content={content} />;
     case 'foto': return <FotoScreen content={content} />;
     case 'cancion': return <CancionScreen content={content} />;
     case 'recuerdo': return <RecuerdoScreen content={content} />;
-    case 'regalo': return <RegaloScreen content={content} reduced={reduced} />;
+    case 'regalo': return <RegaloScreen content={content} reduced={reduced} sound={sound} />;
     case 'cierre': return <CierreScreen content={content} />;
   }
 }
@@ -264,12 +296,15 @@ export function SurpriseScreen({ content, onClose, origin }: { content: DayConte
   const closeRef = useRef<HTMLButtonElement | null>(null);
   const [entered, setEntered] = useState(reduced || !origin);
 
+  const stopRef = useRef(sound.stop);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => { stopRef.current = sound.stop; onCloseRef.current = onClose; });
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onCloseRef.current(); };
     window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); sound.stop(); };
-  }, [onClose, sound]);
+    return () => { window.removeEventListener('keydown', onKey); stopRef.current(); };
+  }, []);
 
   useEffect(() => {
     if (reduced || !origin) return;
@@ -305,7 +340,7 @@ export function SurpriseScreen({ content, onClose, origin }: { content: DayConte
           <h1 id={titleId} className="surprise-title">{content.title}</h1>
           {content.subtitle ? <p className="surprise-sub">{content.subtitle}</p> : null}
         </div>
-        <div className="surprise-content"><ScreenBody content={content} reduced={reduced} /></div>
+        <div className="surprise-content"><ScreenBody content={content} reduced={reduced} sound={sound} /></div>
         <div className="surprise-footer">
           <button type="button" className="btn-secondary" onClick={onClose}>Volver al calendario</button>
         </div>

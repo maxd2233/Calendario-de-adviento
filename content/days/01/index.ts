@@ -12,9 +12,9 @@ export default {
         title: 'Amor Completo',
         artist: 'Mon Laferte',
         album: 'Mon Laferte, Vol. 1',
-        audio: { src: `${import.meta.env.BASE_URL}audio/amor-completo.mp3`, mimeType: 'audio/mpeg' },
-        coverImage: { src: `${import.meta.env.BASE_URL}images/dia-01-portada.jpg`, alt: 'Carátula de Amor Completo, Mon Laferte' },
-        photo: { src: `${import.meta.env.BASE_URL}images/dia-01-foto.jpeg`, alt: 'Maxi y Tristan' },
+        audio: { src: '/audio/amor-completo.mp3', mimeType: 'audio/mpeg' },
+        coverImage: { src: '/images/dia-01-portada.jpg', alt: 'Carátula de Amor Completo, Mon Laferte' },
+        photo: { src: '/images/dia-01-foto.jpeg', alt: 'Maxi y Tristan' },
         photoCaption: 'Un pedacito de nosotros',
         message: 'Dale play acá mismo y después seguí bajando para leer tu carta.',
         letter: {
@@ -31,8 +31,9 @@ export default {
         id: 'sos-todo-lo-que-esta-bien',
         title: 'Sos todo lo que está bien',
         artist: 'Silvestre y La Naranja',
-        audio: { src: `${import.meta.env.BASE_URL}audio/sos-todo-lo-que-esta-bien.mp3`, mimeType: 'audio/mpeg' },
-        coverImage: { src: `${import.meta.env.BASE_URL}images/sos%20todo%20lo%20que%20esta%20bien.webp`, alt: 'Carátula de Sos todo lo que está bien, Silvestre y La Naranja' },
+        // TODO: falta la carátula (public/images/dia-01-cancion-2.jpg, cuadrada) y una foto opcional (campo photo).
+        audio: { src: '/audio/sos-todo-lo-que-esta-bien.mp3', mimeType: 'audio/mpeg' },
+        coverImage: { src: '/images/dia-01-cancion-2.jpg', alt: 'Carátula de Sos todo lo que está bien' },
         message: 'Y si todavía tenés ganas de más, esta también es para vos.',
         letter: {
           paragraphs: [

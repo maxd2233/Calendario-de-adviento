@@ -43,7 +43,8 @@ export interface CancionPayload {
   letter?: { paragraphs: string[]; signature?: string };
 }
 export interface RecuerdoPayload { text: string[]; dateLabel?: string; image?: MediaAsset; sound?: AudioAsset }
-export interface RegaloPayload { description: string; revealImage?: MediaAsset; claimNote?: string; sound?: AudioAsset }
+export interface Voucher { title: string; text?: string; images?: MediaAsset[] }
+export interface RegaloPayload { description: string; revealImage?: MediaAsset; claimNote?: string; sound?: AudioAsset; soundLabel?: string; vouchers?: Voucher[] }
 export interface CierrePayload { message: string[]; heroImage?: MediaAsset; closingLine?: string; sound?: AudioAsset }
 
 export type DayContent =
